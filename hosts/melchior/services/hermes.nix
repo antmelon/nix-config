@@ -1,4 +1,4 @@
-{ config, inputs, pkgs, ... }:
+{ config, inputs, lib, pkgs, ... }:
 
 let
   cfg = config.services.hermes-agent;
@@ -17,6 +17,22 @@ let
   # the gateway. Group-sharing HERMES_HOME doesn't work: Hermes chmods it 0700
   # whenever it writes auth.json (hermes_cli/auth.py, ignores managed mode).
   # cwd is the agent workspace since the hermes user can't read ~alongo.
+  # The user's todo.txt (~/sync/tasks, synced by Syncthing, edited with tuxedo
+  # on the desktops), mounted into the agent's workspace. The service can't
+  # reach it directly: ~alongo is 0700, and the unit runs with
+  # ProtectSystem=strict and NoNewPrivileges, so sudo is out too. bindfs
+  # shows the folder as owned by hermes, and new files land on disk as
+  # alongo:users, so Syncthing and tuxedo see ordinary files.
+  tasksDir = "${cfg.workingDirectory}/tasks";
+  tasksMount = "${lib.replaceStrings [ "/" ] [ "-" ] (lib.removePrefix "/" tasksDir)}.mount";
+
+  # `todo add|ls|do …` for the agent: the same tuxedo CLI the desktops use,
+  # pointed at the mounted folder.
+  todo = pkgs.writeShellScriptBin "todo" ''
+    export TODO_DIR=${tasksDir}
+    exec ${pkgs.tuxedo}/bin/tuxedo "$@"
+  '';
+
   hermesCli = pkgs.writeShellScriptBin "hermes" ''
     exec /run/wrappers/bin/sudo -u ${cfg.user} \
       ${pkgs.coreutils}/bin/env -C ${cfg.workingDirectory} \
@@ -54,6 +70,31 @@ in
     };
 
     environmentFiles = [ config.sops.secrets."hermes/env".path ];
+
+    # todo for the task list; ffmpeg, node/npm and ripgrep are what Hermes's
+    # bundled skills expect (it warns "install out of sync" without them).
+    extraPackages = [ todo pkgs.ffmpeg pkgs.nodejs pkgs.ripgrep ];
+  };
+
+  system.fsPackages = [ pkgs.bindfs ];
+  fileSystems.${tasksDir} = {
+    device = "/home/alongo/sync/tasks";
+    fsType = "fuse.bindfs";
+    options = [
+      "force-user=${cfg.user}"
+      "force-group=${cfg.group}"
+      "create-for-user=alongo"
+      "create-for-group=users"
+      "chown-ignore"
+      "chgrp-ignore"
+      # A missing mount shouldn't block boot or take the bot down with it.
+      "nofail"
+    ];
+  };
+  # Wants, not Requires: without the mount the agent still runs, just without tasks.
+  systemd.services.hermes-agent = {
+    wants = [ tasksMount ];
+    after = [ tasksMount ];
   };
 
   environment.systemPackages = [ hermesCli ];

@@ -16,6 +16,8 @@
       "/var/lib/systemd"
       "/var/lib/nixos"
       "/home/*/.cache"
+      # bindfs view of ~/sync/tasks for Hermes (hermes.nix); /home has the real files.
+      "/var/lib/hermes/workspace/tasks"
     ];
     repository = "b2:melchior-backups:/";
     passwordFile = config.sops.secrets."restic/password".path;

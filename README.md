@@ -40,6 +40,7 @@ All three are joined to one Tailscale tailnet (`taile2fc00.ts.net`) and reach ea
 │       └── services/               # One module per service (see melchior below)
 │           ├── adguard.nix
 │           ├── backups.nix
+│           ├── claude-rc.nix
 │           ├── devstack.nix
 │           ├── dm-assistant.nix
 │           ├── files.nix
@@ -276,6 +277,7 @@ Also on melchior:
 - **Hermes Agent** (`hermes.nix`): an always-on personal agent from Nous Research's `hermes-agent` flake. It talks to the Anthropic API (Claude Sonnet) and is reached through a Telegram bot limited to allowed user IDs. Cron results go to that Telegram DM. The `hermes` CLI on melchior runs as the service user, so it shares memory, skills and sessions with the gateway. State lives in `/var/lib/hermes`.
 - **File hub** (`files.nix`): `~/files/{Music,Documents}` exported over **NFS** to balthasar's tailnet IP. `all_squash` maps every access to alongo, because the uid is 1001 here and 1000 on balthasar.
 - **Dev stack** (`devstack.nix`): Podman (with a `docker` alias) runs Postgres 16, Redis 7 and Mailpit on localhost for remote development. aardvark-dns is disabled so it doesn't collide with AdGuard on :53.
+- **Claude Remote Control** (`claude-rc.nix`): a user service that runs `claude remote-control` in this repo's clone, so sessions on melchior can be started from the Claude mobile app. Claude Code itself is the native install in `~/.local/bin`, which updates itself. Lingering is on so the service runs with no one logged in.
 - **Syncthing hub** (`syncthing.nix`): GUI on loopback only (`ssh -L 8384:127.0.0.1:8384 melchior`)
 - **Backups** (`backups.nix`): nightly restic to Backblaze B2 for `/home` and `/var/lib` (minus caches), keeping 7 daily, 4 weekly and 6 monthly
 - **Tailscale** with `--ssh`, plus OpenSSH with keys only

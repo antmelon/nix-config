@@ -42,8 +42,12 @@ return {
       -- clangd keeps resolving headers natively. The NixOS-only companion lives
       -- in the machine-local ~/.config/clangd/config.yaml, which sets
       -- CompileFlags.Compiler to that gcc wrapper so clangd actually queries it.
+      -- Prefer the system clangd when there is one: C++ modules / `import std;`
+      -- need clangd to be the exact same LLVM build as the compiler that wrote
+      -- the BMIs (Mason's clangd rejects them as "built from a different branch").
+      local clangd = vim.fn.executable("/usr/bin/clangd") == 1 and "/usr/bin/clangd" or "clangd"
       vim.lsp.config("clangd", {
-        cmd = { "clangd", "--query-driver=/nix/store/*/bin/*,/etc/profiles/per-user/*/bin/*" },
+        cmd = { clangd, "--query-driver=/nix/store/*/bin/*,/etc/profiles/per-user/*/bin/*" },
       })
 
       vim.api.nvim_create_autocmd("LspAttach", {

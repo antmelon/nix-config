@@ -5,6 +5,7 @@
     ../../home/alongo/base.nix
     ../../home/alongo/linux.nix
     ../../home/alongo/programs/syncthing.nix
+    ./backups.nix
   ];
 
   programs.home-manager.enable = true;

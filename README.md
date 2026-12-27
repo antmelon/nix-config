@@ -32,7 +32,8 @@ All three are joined to one Tailscale tailnet (`taile2fc00.ts.net`) and reach ea
 │   ├── casper/
 │   │   └── configuration.nix       # nix-darwin: macOS defaults, Homebrew tailscale, sshd
 │   ├── balthasar/
-│   │   └── configuration.nix       # home-manager standalone entrypoint
+│   │   ├── configuration.nix       # home-manager standalone entrypoint
+│   │   └── backups.nix             # nightly restic of /home to B2
 │   └── melchior/
 │       ├── configuration.nix       # NixOS: users, ssh, tailscale, firewall, service imports
 │       ├── hardware-configuration.nix
@@ -177,7 +178,7 @@ psmem10           # top 10 processes by memory
 
 ## 🔐 Secrets Management
 
-Secrets are encrypted with [sops](https://github.com/getsops/sops) + age and committed to git. **Only melchior consumes secrets at activation**, through [sops-nix](https://github.com/Mic92/sops-nix). It decrypts with its SSH host key (`/etc/ssh/ssh_host_ed25519_key`). On the other hosts, sops is only for editing (`SOPS_AGE_KEY_FILE=~/.config/sops/age/personal.txt`).
+Secrets are encrypted with [sops](https://github.com/getsops/sops) + age and committed to git. **melchior and balthasar consume secrets**, through [sops-nix](https://github.com/Mic92/sops-nix). melchior decrypts with its SSH host key (`/etc/ssh/ssh_host_ed25519_key`), balthasar (home-manager module) with the personal key. On casper, sops is only for editing (`SOPS_AGE_KEY_FILE=~/.config/sops/age/personal.txt`).
 
 ### Current Key Set
 
@@ -192,6 +193,12 @@ Secrets are encrypted with [sops](https://github.com/getsops/sops) + age and com
 |-----|---------|
 | `restic/password`, `restic/env` | Nightly B2 backups (`backups.nix`) |
 | `hermes/env` | Hermes Agent: `ANTHROPIC_API_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_ALLOWED_USERS` |
+
+### What's in `balthasar.yaml`
+
+| Key | Used by |
+|-----|---------|
+| `restic/password`, `restic/env` | Nightly B2 backup of `/home` (`hosts/balthasar/backups.nix`) |
 
 ### Adding a New Machine
 

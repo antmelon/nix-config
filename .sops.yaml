@@ -11,8 +11,8 @@ keys:
   # ssh-to-age; sops-nix decrypts with it at activation.
   - &melchior age1kd4x5v53fshwaadhz48lfx36lj9xpddhr5wsg3zuglge0vm50aps9ganwp
 
-  # Casper and Balthasar don't run sops-nix, so they have no host keys here;
-  # editing from them uses the personal key.
+  # Casper doesn't run sops-nix, and Balthasar runs it through home-manager,
+  # which decrypts with the personal key. So neither has a host key here.
 
 creation_rules:
   # Casper secrets (MacBook Pro)

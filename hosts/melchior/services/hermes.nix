@@ -58,7 +58,7 @@ in
 
     settings.model = {
       provider = "anthropic";
-      default = "claude-sonnet-5-5";
+      default = "claude-sonnet-5-6";
     };
 
     # Where cron results get delivered: the Telegram DM (DM chat ID == user

@@ -77,6 +77,10 @@ only works on casper.
   `requireFile`: the user must download the new zip from their Foundry account
   and add it to melchior's store before `updatemelchior` will work. Leave
   `foundryvtt` out of routine `nix flake update`s unless they're ready for that.
+- **Any nixpkgs bump rebuilds Foundry**, so the zip has to still be in melchior's
+  store. The nightly GC deletes it unless it has a root. After
+  `nix-store --add-fixed sha256 <zip>`, run
+  `nix-store --add-root ~/.foundry-zip -r <store path>` on melchior.
 - **UIDs differ:** alongo is 1001 on melchior and 1000 on balthasar. That's why
   the NFS export in `hosts/melchior/services/files.nix` uses
   `all_squash,anonuid=1001`.

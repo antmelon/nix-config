@@ -11,11 +11,23 @@ The campaign is *Explorers of the Veil*, which he plays in, unless he names anot
 
 ## Game days
 
-`/var/lib/hermes/workspace/journal/dnd-dates.md` holds upcoming game days, one `YYYY-MM-DD` per line. A script reads it every morning, so keep it to bare dates.
+He usually plays Tuesdays at 9 PM. One script keeps the list of game days and his own Google Calendar in step. Always use it, never edit the list or the calendar yourself:
 
-- "dnd tuesday", "game on the 12th": work out the date (US Eastern), add the line, and drop dates that have passed. Reply `Game Tue Jan 12. Recap that morning.`
-- "dnd tonight", "dnd today": don't add a line. Send the recap now.
-- "no dnd this week", "dnd moved to wednesday": remove or change the line, and confirm in one short line.
+```sh
+PY=$(ls -d /nix/store/*-hermes-agent-env/bin/python3.14 | head -1)
+G=~/.hermes/skills/productivity/dnd/game-day.py
+$PY $G add 2027-01-12          # 9 PM to midnight
+$PY $G add 2027-01-12 19:30    # another start time, also changes an existing one
+$PY $G remove 2027-01-12
+$PY $G list
+```
+
+He has approved these calendar changes in advance, so don't ask for confirmation. Work out dates in US Eastern.
+
+- "dnd tuesday", "dnd tomorrow", "game on the 12th at 8": `add`. Reply `Game Tue Jan 12, 9 PM. On your calendar, recap that morning.`
+- "dnd tonight", "dnd today": don't add anything. Send the recap now.
+- "no dnd this week": `list`, then `remove` that week's date. "dnd moved to wednesday": `add` the new date, then `remove` the old one. Confirm in one short line.
+- If `calendar` starts with `FAILED`, the date is still saved for the recap: say `Saved for the recap, but the calendar didn't update.` If it says `no event of mine`, he may have added one by hand: leave it and tell him.
 
 ## The recap
 

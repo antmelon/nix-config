@@ -55,12 +55,14 @@ All three are joined to one Tailscale tailnet (`taile2fc00.ts.net`) and reach ea
 │   └── alongo/
 │       ├── base.nix                # All hosts: packages, fish, git, starship, direnv
 │       ├── dev-toolchain.nix       # casper + melchior: gcc, cmake, ninja, rustc, cargo
-│       ├── darwin.nix              # casper: home dir
+│       ├── darwin.nix              # casper: home dir, NERV theming
 │       ├── linux.nix               # balthasar + melchior: home dir
 │       └── programs/
 │           ├── nvim.nix            # Live-edit symlink for nvim config
 │           ├── tmux.nix            # tmux + catppuccin + plugins
 │           ├── fish-extras.nix     # NERV greeting + custom fish functions
+│           ├── nerv-darwin.nix     # casper: NERV iTerm2, Alacritty, Claude Code, Spotify
+│           ├── nerv/               # Rendered theme files for nerv-darwin.nix
 │           ├── starship.toml       # Prompt (literal TOML so Nerd Font glyphs survive)
 │           └── syncthing.nix       # casper + balthasar: Syncthing client
 │

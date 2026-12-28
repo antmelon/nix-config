@@ -37,6 +37,13 @@
         KeyRepeat = 2;
         AppleInterfaceStyle = "Dark";
       };
+
+      # Orange accent and text highlight, the closest presets to NERV's
+      # #ff6b1a. Apps pick it up when they restart (or after logging out).
+      CustomUserPreferences.NSGlobalDomain = {
+        AppleAccentColor    = 1;
+        AppleHighlightColor = "1.000000 0.874510 0.701961 Orange";
+      };
     };
     
     keyboard = {
@@ -63,10 +70,11 @@
     brews = [
       "rbenv"
       "cocoapods"
+      # nixpkgs' version lags the Spotify releases it has to support.
+      "spicetify-cli"
     ];
     casks = [
       "tailscale-app"
-      "alacritty"
       "amethyst"
       "bitwarden"
       "discord"

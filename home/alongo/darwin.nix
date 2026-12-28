@@ -1,6 +1,8 @@
 { pkgs, ... }:
 
 {
+  imports = [ ./programs/nerv-darwin.nix ];
+
   home = {
     username     = "alongo";
     homeDirectory = "/Users/alongo";
@@ -16,6 +18,7 @@
       gnupg
       exercism
       pipenv
+      tree-sitter           # nvim-treesitter compiles its parsers with it
     ];
   };
 

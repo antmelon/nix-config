@@ -9,7 +9,7 @@ this file is what isn't obvious from it.
 | Host | OS / manager | Flake output |
 |------|--------------|--------------|
 | casper | macOS (M1), nix-darwin + HM (aarch64-darwin) | `darwinConfigurations.casper` |
-| balthasar | Arch/Omarchy, **home-manager only** | `homeConfigurations.balthasar` |
+| balthasar | Arch, **home-manager only** | `homeConfigurations.balthasar` |
 | melchior | NixOS server | `nixosConfigurations.melchior` |
 
 Shared files reach more than one host, so check every change against each host
@@ -85,7 +85,9 @@ only works on casper.
   the NFS export in `hosts/melchior/services/files.nix` uses
   `all_squash,anonuid=1001`.
 - **Secrets:** see `.sops.yaml` for which age keys can decrypt which file.
-  casper has no age key yet. melchior decrypts with its SSH host key.
+  Secrets are edited with the personal age key. balthasar (sops-nix through
+  home-manager) decrypts with that key too, melchior with its SSH host key.
+  casper doesn't run sops-nix.
 
 ## melchior services
 

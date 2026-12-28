@@ -18,8 +18,9 @@ The current notebook is the note with an empty `finished:`. If there are several
 
 1. Add `- **p. 42** trumpet routine` to the current notebook's note, in page order. Use his words.
 2. If that page already has a line, add to it: `- **p. 42** trumpet routine; long tones`.
-3. If a subject continues from an earlier page, link the two both ways: `- **p. 42** trumpet routine (→ p. 60)` and `- **p. 60** trumpet routine (← p. 42)`.
-4. Reply `Filed: Notebook 1, p. 42.`
+3. A page line with no topic (`- **p. 1**`) is a placeholder. Remove it once there's a real line. If `started:` is empty, set it to today.
+4. If a subject continues from an earlier page, link the two both ways: `- **p. 42** trumpet routine (→ p. 60)` and `- **p. 60** trumpet routine (← p. 42)`.
+5. Reply `Filed: Notebook 1, p. 42.`
 
 - "Actually that was p. 43": fix the line.
 - "New notebook": ask what to call it, set today as `finished:` on the current one, and create the next with the same frontmatter (`type: notebook`, `started:`, `finished:`, `shelf:`).
@@ -30,7 +31,7 @@ The current notebook is the note with an empty `finished:`. If there are several
 
 ## D&D
 
-"What happened last session?" Read the newest note for that campaign in `vault/09 DnD/Sessions/` (highest `session:` or `date:`). Send the recap in at most four lines, then open leads and questions as bullets. Use only what the notes say. `Lore/` is AI-written, so don't quote it as what happened.
+"What happened last session?" Read the newest note for that campaign in `vault/09 DnD/Sessions/` (highest `session:` or `date:`). Send the session's name and date, a recap of at most four bullets of one short sentence each, then at most three open leads or questions. No preamble or remarks about the note itself. Use only what the notes say. `Lore/` is AI-written, so don't quote it as what happened.
 
 ## Copy by hand
 

@@ -9,6 +9,7 @@
     ./services/foundry.nix
     ./services/dm-assistant.nix
     ./services/hermes.nix
+    ./services/obsidian-vault.nix
     ./services/vaultwarden.nix
     ./services/adguard.nix
     ./services/devstack.nix

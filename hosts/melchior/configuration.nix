@@ -16,7 +16,6 @@
     ./services/syncthing.nix
     ./services/files.nix
     ./services/navidrome.nix
-    ./services/claude-rc.nix
     ../../modules/common.nix
     inputs.home-manager.nixosModules.home-manager
   ];

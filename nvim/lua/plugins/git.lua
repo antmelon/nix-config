@@ -3,19 +3,29 @@ return {
     "NeogitOrg/neogit",
     dependencies = {
       "nvim-lua/plenary.nvim",
-      "sindrets/diffview.nvim",
+      "esmuellert/codediff.nvim",
     },
-    opts = { integrations = { diffview = true } },
+    opts = { integrations = { codediff = true } },
     keys = {
       { "<leader>gs", "<cmd>Neogit<CR>", desc = "Neogit" },
     },
   },
   {
-    "sindrets/diffview.nvim",
+    "esmuellert/codediff.nvim",
+    version = "*",
+    cmd = "CodeDiff",
+    opts = {},
     keys = {
-      { "<leader>gd", "<cmd>DiffviewOpen<CR>",          desc = "Diffview open" },
-      { "<leader>gf", "<cmd>DiffviewFileHistory %<CR>", desc = "File history" },
-      { "<leader>gx", "<cmd>DiffviewClose<CR>",         desc = "Diffview close" },
+      { "<leader>gd", "<cmd>CodeDiff<CR>", desc = "Diff view" },
+      {
+        "<leader>gf",
+        function()
+          -- No file (start screen, empty buffer): show the whole repo's history
+          local is_file = vim.bo.buftype == "" and vim.api.nvim_buf_get_name(0) ~= ""
+          vim.cmd(is_file and "CodeDiff history %" or "CodeDiff history")
+        end,
+        desc = "File history",
+      },
     },
   },
   {

@@ -79,15 +79,14 @@ Leader key: `<Space>`
 
 Format on save is also enabled automatically.
 
-## Git (Neogit / Gitsigns / Diffview)
+## Git (Neogit / Gitsigns / CodeDiff)
 
 | Key | Action |
 |-----|--------|
 | `<leader>gg` | Open lazygit in a float (`e` opens the file here) |
 | `<leader>gs` | Open Neogit (git status / commit / push) |
-| `<leader>gd` | Open Diffview (side-by-side diff) |
-| `<leader>gf` | File history in Diffview |
-| `<leader>gx` | Close Diffview |
+| `<leader>gd` | Review changes in CodeDiff (`q` closes, `g?` lists its keys) |
+| `<leader>gf` | File history (whole repo when no file is open) |
 | `<leader>gb` | Blame current line |
 | `<leader>ghs` | Stage hunk under cursor |
 | `<leader>ghr` | Reset hunk under cursor |

@@ -8,11 +8,20 @@ Leader key: `<Space>`
 |-----|--------|
 | `<leader>w` | Save file |
 | `<leader>q` | Quit |
+| `ZR` | Restart Neovim to reload the config (save first) |
 | `<leader>p` (visual) | Paste without yanking replaced text |
 | `<leader>d` | Delete without yanking |
 | `<C-d>` / `<C-u>` | Half-page down/up (cursor stays centred) |
 | `n` / `N` | Next/prev search result (cursor stays centred) |
 | `J` / `K` (visual) | Move selected lines down/up |
+
+## Copy for an agent
+
+| Key | Action |
+|-----|--------|
+| `<leader>yf` | Copy `path#L42`, relative to the repo root |
+| `<leader>yf` (visual) | Copy `path#L10-L20` |
+| `<leader>yc` (visual) | Copy the selected lines as a code block with path and lines |
 
 ## Windows & Splits
 
@@ -74,9 +83,10 @@ Format on save is also enabled automatically.
 
 | Key | Action |
 |-----|--------|
+| `<leader>gg` | Open lazygit in a float (`e` opens the file here) |
 | `<leader>gs` | Open Neogit (git status / commit / push) |
 | `<leader>gd` | Open Diffview (side-by-side diff) |
-| `<leader>gh` | File history in Diffview |
+| `<leader>gf` | File history in Diffview |
 | `<leader>gx` | Close Diffview |
 | `<leader>gb` | Blame current line |
 | `<leader>ghs` | Stage hunk under cursor |

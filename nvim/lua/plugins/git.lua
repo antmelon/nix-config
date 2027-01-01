@@ -14,7 +14,7 @@ return {
     "sindrets/diffview.nvim",
     keys = {
       { "<leader>gd", "<cmd>DiffviewOpen<CR>",          desc = "Diffview open" },
-      { "<leader>gh", "<cmd>DiffviewFileHistory %<CR>", desc = "File history" },
+      { "<leader>gf", "<cmd>DiffviewFileHistory %<CR>", desc = "File history" },
       { "<leader>gx", "<cmd>DiffviewClose<CR>",         desc = "Diffview close" },
     },
   },

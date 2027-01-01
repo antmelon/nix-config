@@ -18,7 +18,6 @@
       gnupg
       exercism
       pipenv
-      tree-sitter           # nvim-treesitter compiles its parsers with it
     ];
   };
 

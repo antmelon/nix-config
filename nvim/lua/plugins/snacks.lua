@@ -75,6 +75,17 @@ ___  ___  ___  _____ _____
       { "<leader>fc", function() Snacks.picker.command_history() end,  desc = "Command history" },
       -- Terminal
       { "<leader>tt", function() Snacks.terminal.toggle() end, desc = "Toggle terminal", mode = { "n", "t" } },
+      -- Lazygit (not installed on every host)
+      {
+        "<leader>gg",
+        function()
+          if vim.fn.executable("lazygit") == 0 then
+            return vim.notify("lazygit isn't installed on this host", vim.log.levels.WARN)
+          end
+          Snacks.lazygit()
+        end,
+        desc = "Lazygit",
+      },
       -- Zen
       { "<leader>z", function() Snacks.zen() end, desc = "Zen mode" },
       -- Notifications

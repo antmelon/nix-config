@@ -22,10 +22,10 @@ map("n", "n", "nzzzv")
 map("n", "N", "Nzzzv")
 
 -- Paste over selection without yanking the replaced text
-map("x", "<leader>p", [["_dP]])
+map("x", "<leader>p", [["_dP]], { desc = "Paste without yanking" })
 
 -- Delete without yanking
-map({ "n", "v" }, "<leader>d", [["_d]])
+map({ "n", "v" }, "<leader>d", [["_d]], { desc = "Delete without yanking" })
 
 -- Quick save/quit
 map("n", "<leader>w", "<cmd>w<CR>", { desc = "Save" })

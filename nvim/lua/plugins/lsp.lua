@@ -52,18 +52,22 @@ return {
 
       vim.api.nvim_create_autocmd("LspAttach", {
         callback = function(args)
-          local map = vim.keymap.set
-          local opts = { buffer = args.buf }
-          map("n", "gd", vim.lsp.buf.definition, opts)
-          map("n", "gD", vim.lsp.buf.declaration, opts)
-          map("n", "gr", vim.lsp.buf.references, opts)
-          map("n", "gi", vim.lsp.buf.implementation, opts)
-          map("n", "K", vim.lsp.buf.hover, opts)
-          map("n", "<leader>ca", vim.lsp.buf.code_action, opts)
-          map("n", "<leader>rn", vim.lsp.buf.rename, opts)
-          map("n", "<leader>e", vim.diagnostic.open_float, opts)
-          map("n", "[d", function() vim.diagnostic.jump({ count = -1 }) end, opts)
-          map("n", "]d", function() vim.diagnostic.jump({ count = 1 }) end, opts)
+          local function map(lhs, rhs, desc, extra)
+            local opts = vim.tbl_extend("force", { buffer = args.buf, desc = desc }, extra or {})
+            vim.keymap.set("n", lhs, rhs, opts)
+          end
+          map("gd", vim.lsp.buf.definition, "Go to definition")
+          map("gD", vim.lsp.buf.declaration, "Go to declaration")
+          -- nowait: Neovim's built-in grr/grn/gra/... would delay it otherwise
+          map("gr", vim.lsp.buf.references, "References", { nowait = true })
+          map("gi", vim.lsp.buf.implementation, "Go to implementation")
+          map("gy", vim.lsp.buf.type_definition, "Go to type definition")
+          map("K", vim.lsp.buf.hover, "Hover docs")
+          map("<leader>ca", vim.lsp.buf.code_action, "Code action")
+          map("<leader>rn", vim.lsp.buf.rename, "Rename symbol")
+          map("<leader>e", vim.diagnostic.open_float, "Line diagnostics")
+          map("[d", function() vim.diagnostic.jump({ count = -1 }) end, "Previous diagnostic")
+          map("]d", function() vim.diagnostic.jump({ count = 1 }) end, "Next diagnostic")
         end,
       })
     end,

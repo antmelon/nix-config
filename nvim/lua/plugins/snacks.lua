@@ -74,7 +74,12 @@ ___  ___  ___  _____ _____
       { "<leader>fh", function() Snacks.picker.help() end,             desc = "Help" },
       { "<leader>fc", function() Snacks.picker.command_history() end,  desc = "Command history" },
       -- Terminal
-      { "<leader>tt", function() Snacks.terminal.toggle() end, desc = "Toggle terminal", mode = { "n", "t" } },
+      -- No <leader> map in terminal mode: leader is Space, so every space typed
+      -- in a terminal would wait for the rest of the mapping. <C-/> hides it
+      -- from inside; some terminals and tmux send that as <C-_>.
+      { "<leader>tt", function() Snacks.terminal.toggle() end, desc = "Toggle terminal" },
+      { "<C-/>", function() Snacks.terminal.toggle() end, desc = "Toggle terminal", mode = { "n", "t" } },
+      { "<C-_>", function() Snacks.terminal.toggle() end, desc = "which_key_ignore", mode = { "n", "t" } },
       -- Lazygit (not installed on every host)
       {
         "<leader>gg",

@@ -1,5 +1,0 @@
----
-created: {{now}}
-updated: {{now}}
----
-
